@@ -1,4 +1,4 @@
-"""从真实 A3.jsonl 生成工具轨迹示意图（非终端截图），供报告内部预览与配图。"""
+"""从真实 A3.jsonl 生成工具轨迹示意图（非终端截图）。"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence" / "e2e" / "A3.jsonl"
-OUTPUT = ROOT / "evidence" / "figures" / "A3_实际工具轨迹.png"
+OUTPUT = ROOT / "evidence" / "figures" / "a3_trace.png"
 
 FONT = "C:/Windows/Fonts/msyh.ttc"
 W, H = 1600, 1300
