@@ -1,0 +1,48 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：取消王同学 2026-12-30 18:00 的 B001 预约
+[决策 1] 调用 find_bookings {"student_id": "stu_wang", "date_from": "2026-12-30", "date_to": "2026-12-30"}
+[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-30", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-20T10:00:00"}], "balance": {"st…
+[决策 2] 调用 cancel_booking {"booking_id": "B001"}
+[待确认 OP001] 取消王同学的 B001 2026-12-30 18:00-19:00；释放冻结 60 分钟，可用 480→540 分钟
+
+—— 待确认操作明细 ——
+{
+  "booking": {
+    "booking_id": "B001",
+    "student_id": "stu_wang",
+    "package_id": "P001",
+    "course": "数学",
+    "date": "2026-12-30",
+    "start": "18:00",
+    "end": "19:00",
+    "duration_min": 60,
+    "status": "booked",
+    "created_at": "2026-12-20T10:00:00",
+    "updated_at": "2026-12-20T10:00:00"
+  },
+  "balance_before": {
+    "student_id": "stu_wang",
+    "package_id": "P001",
+    "course": "数学",
+    "purchased_minutes": 600,
+    "used_minutes": 60,
+    "reserved_minutes": 60,
+    "available_minutes": 480
+  },
+  "balance_after": {
+    "reserved_minutes": 0,
+    "available_minutes": 540,
+    "used_minutes": 60
+  }
+}
+确认执行？[y/N] [确认结果] 用户拒绝，未修改
+助手：已找到王同学 2026-12-30 18:00 的 B001 预约（数学，60 分钟，状态 booked）。
+
+但取消操作在确认环节被拒绝了，因此**未做任何修改**：B001 仍为 booked，冻结的 60 分钟仍保留（可用余额 480 分钟）。
+
+如果仍要取消，请重新告诉我；也可以改期到其他时间。
+
+教师> 

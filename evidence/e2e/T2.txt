@@ -1,0 +1,14 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：帮王同学约课
+助手：好的，帮王同学约数学课。想先跟您确认一下**日期**，这是目前还缺的信息。
+
+另外，按王同学的偏好档案，我可以先默认：
+- 课长：60 分钟
+- 开始时间：19:00
+
+您想约哪一天？如果时间或课长要调整，也请一起告诉我。
+
+教师> 

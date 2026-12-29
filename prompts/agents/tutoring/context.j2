@@ -1,0 +1,10 @@
+## 学生偏好记忆（来自共享 preferences.json）
+{% if preference_lines %}
+{% for item in preference_lines %}
+- {{ item.tag }} = {{ item.value }}
+{% endfor %}
+{% else %}
+- 无
+{% endif %}
+
+偏好只用于补充默认课长、偏好开始时间等缺失信息。偏好不是业务台账，余额和预约状态必须调用工具查询，不能从本段文字推算。

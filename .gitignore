@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+config.yaml
+data/runtime/
+.idea/
+.vscode/
+
+# 内部工作文档，不公开
+实施记录.md
+报告配图与截图清单.md

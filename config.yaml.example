@@ -1,0 +1,11 @@
+# 复制为 config.yaml，填入真实 API Key 后再运行；config.yaml 不提交
+llm:
+  provider: "siliconflow"
+  base_url: "https://api.siliconflow.cn/v1"
+  model: "deepseek-ai/DeepSeek-V4.1-Flash"
+  api_key: "PUT-YOUR-API-KEY-HERE"
+
+generation:
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 2048

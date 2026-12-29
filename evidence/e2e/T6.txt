@@ -1,0 +1,58 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：把王同学 2026-12-24 18:00 的课按实际 50 分钟消课
+[决策 1] 调用 find_bookings {"student_id": "stu_wang", "date_from": "2026-12-24", "date_to": "2026-12-24"}
+[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-24", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-20T10:00:00"}, {"booking_id": "…
+[决策 2] 调用 complete_lesson {"booking_id": "B001", "actual_minutes": 50}
+[待确认 OP001] 王同学的 B001 实际 50 分钟；释放冻结 60，实扣 50，可用 480→490 分钟
+
+—— 待确认操作明细 ——
+{
+  "booking": {
+    "booking_id": "B001",
+    "student_id": "stu_wang",
+    "package_id": "P001",
+    "course": "数学",
+    "date": "2026-12-24",
+    "start": "18:00",
+    "end": "19:00",
+    "duration_min": 60,
+    "status": "booked",
+    "created_at": "2026-12-20T10:00:00",
+    "updated_at": "2026-12-20T10:00:00"
+  },
+  "reserved_before_minutes": 60,
+  "released_reserved_minutes": 60,
+  "actual_deducted_minutes": 50,
+  "available_change_minutes": 10,
+  "reserved_after_minutes": 0,
+  "used_before_minutes": 60,
+  "used_after_minutes": 110,
+  "available_before_minutes": 480,
+  "available_after_minutes": 490
+}
+确认执行？[y/N] [确认结果] 提交成功
+助手：已按实际 50 分钟完成消课，预约 B001 已标记为 completed。
+
+- 预约：B001，王同学，数学，2026-12-24 18:00–19:00
+- 实际消课：50 分钟（记录 LR002）
+- 冻结的 60 分钟已释放
+- 当前余额：已用 110 分钟，冻结 0 分钟，可用 490 分钟（总购买 600 分钟）
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：再把王同学 2026-12-24 18:00 的 B001 按 50 分钟记录一次
+[决策 1] 调用 find_bookings {"student_id": "stu_wang", "date_from": "2026-12-24", "date_to": "2026-12-24"}
+[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-24", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "completed", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-29T14:00:00"}, {"booking_id"…
+助手：这条记录不需要再写一次，也不应该重复消课。我查询了 B001：
+
+- B001：2026-12-24 18:00–19:00，王同学，数学，状态为 **completed**（已按实际 50 分钟消课）
+- 王同学当前余额：已用 110 分钟、冻结 0 分钟、可用 490 分钟
+
+B001 已经是已完成状态，同一节课不能重复消课（重复记录会多扣课时、造成台账错误）。所以我没有再次发起消课，台账未作任何修改。
+
+如果你是想为另一节课补记录消课，请告诉我具体是哪一节（例如同日 19:00 的 B004，目前也是 completed 状态），我可以先帮你核对。
+
+教师> 

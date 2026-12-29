@@ -1,0 +1,21 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：把王同学周三的课改到周四同一时间，不行就保留原课
+[决策 1] 调用 find_bookings {"student_id": "stu_wang", "status": "booked"}
+[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-30", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-20T10:00:00"}], "balance": {"st…
+[决策 2] 调用 find_available_slots {"date_from": "2026-12-31", "date_to": "2026-12-31", "duration_min": 60, "earliest": "18:00", "latest": "19:00"}
+[工具结果] find_available_slots: code=NO_SLOT 查询范围内没有可用时段
+[决策 3] 调用 find_available_slots {"date_from": "2026-12-31", "date_to": "2026-12-31", "duration_min": 60}
+[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-31", "start": "19:00", "end": "20:00"}, {"date": "2026-12-31", "start": "19:30", "end": "20:30"}, {"date": "2026-12-31", "start": "20:00", "end": "21:00"}]}
+助手：查过之后，情况如下：
+
+- 王同学目前只有一条待上预约：**B001**，2026-12-30（周三）18:00–19:00，数学，60 分钟。
+- 我查了周四 2026-12-31 18:00–19:00 这个时段，教师那边**没有可用时间**（当天该时段已被占用或不可约）。
+
+所以按你说的“不行就保留原课”，**我没有做任何修改**，B001 仍保持在周三 18:00–19:00 不变。
+
+另外，周四 12-31 当天我查到的其他可用时段有：19:00–20:00、19:30–20:30、20:00–21:00。如果你想改成其中某个时间，告诉我就行，我再帮你走改期流程。
+
+教师> 

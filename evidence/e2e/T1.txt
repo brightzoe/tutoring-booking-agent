@@ -1,0 +1,49 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：帮王同学预约 2026-12-30 20:00 的数学课，60 分钟
+[决策 1] 调用 find_available_slots {"date_from": "2026-12-30", "date_to": "2026-12-30", "duration_min": 60, "earliest": "20:00", "latest": "21:00"}
+[决策 1] 调用 get_student_balance {"student_id": "stu_wang", "lesson_minutes": 60}
+[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-30", "start": "20:00", "end": "21:00"}]}
+[工具结果] get_student_balance: {"ok": true, "student_id": "stu_wang", "package_id": "P001", "course": "数学", "purchased_minutes": 600, "used_minutes": 60, "reserved_minutes": 60, "available_minutes": 480, "lesson_minutes": 60, "bookable_sessions": 8}
+[决策 2] 调用 create_booking {"student_id": "stu_wang", "date": "2026-12-30", "start": "20:00", "duration_min": 60}
+[待确认 OP001] 为王同学预约 2026-12-30 20:00-21:00，60 分钟；冻结 60 分钟，可用 480→420 分钟
+
+—— 待确认操作明细 ——
+{
+  "student": {
+    "student_id": "stu_wang",
+    "name": "王同学"
+  },
+  "package_id": "P001",
+  "course": "数学",
+  "date": "2026-12-30",
+  "start": "20:00",
+  "end": "21:00",
+  "duration_min": 60,
+  "balance_before": {
+    "student_id": "stu_wang",
+    "package_id": "P001",
+    "course": "数学",
+    "purchased_minutes": 600,
+    "used_minutes": 60,
+    "reserved_minutes": 60,
+    "available_minutes": 480
+  },
+  "balance_after": {
+    "reserved_minutes": 120,
+    "available_minutes": 420
+  }
+}
+确认执行？[y/N] [确认结果] 提交成功
+助手：王同学（stu_wang）的数学课已预约成功：
+
+- 预约编号：B005
+- 日期：2026-12-30（星期三）
+- 时间：20:00–21:00，共 60 分钟
+- 状态：booked（已预约）
+
+该时段的教师时间已确认可用，课时已冻结。当前余额：可用 420 分钟（约 7 节 60 分钟课）。
+
+教师> 

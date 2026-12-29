@@ -1,0 +1,19 @@
+独立教师约课与课时台账智能体。输入 exit 退出。
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：把 B001 从周三 18:00 改到 2026-12-31 周四 18:00
+[决策 1] 调用 find_bookings {"status": "booked"}
+[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-30", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-20T10:00:00"}, {"booking_id": "…
+[决策 2] 调用 find_available_slots {"date_from": "2026-12-31", "date_to": "2026-12-31", "duration_min": 60}
+[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-31", "start": "19:00", "end": "20:00"}, {"date": "2026-12-31", "start": "19:30", "end": "20:30"}, {"date": "2026-12-31", "start": "20:00", "end": "21:00"}]}
+助手：我查了一下，B001 原定是 2026-12-30（周三）18:00–19:00，这个没错。不过，2026-12-31（周四）18:00–19:00 已经被李同学的 B003 预约占用，所以这个时段改不了。
+
+那天 18:00 之后的可用空档（时长 60 分钟）有：
+- 19:00–20:00
+- 19:30–20:30
+- 20:00–21:00
+
+要不要把 B001 改到其中一个时段？如果方便，也可以再选其他日期，我再帮你查。
+
+教师> 
