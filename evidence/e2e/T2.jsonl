@@ -1,7 +1,5 @@
-{"event": "memory_injected", "logged_at": "2026-12-30T10:00:01", "preference_file": "data/runtime/memories/preferences.json", "entries": [{"tag": "student:stu_wang:default_duration", "value": "60"}, {"tag": "student:stu_wang:preferred_start", "value": "19:00"}], "conversation_file": "data/runtime/memories/conversations/e2e_t2.json"}
-{"event": "user_input", "logged_at": "2026-12-30T10:00:01", "text": "帮王同学约课"}
-{"event": "model_response", "logged_at": "2026-12-30T10:00:05", "decision_round": 1, "content": "", "tool_calls": [{"name": "get_student_balance", "arguments": "{\"student_id\": \"stu_wang\", \"lesson_minutes\": 60}"}]}
-{"event": "tool_result", "logged_at": "2026-12-30T10:00:05", "decision_round": 1, "tool": "get_student_balance", "arguments": {"student_id": "stu_wang", "lesson_minutes": 60}, "result": {"ok": true, "student_id": "stu_wang", "package_id": "P001", "course": "数学", "purchased_minutes": 600, "used_minutes": 60, "reserved_minutes": 60, "available_minutes": 480, "lesson_minutes": 60, "bookable_sessions": 8}}
-{"event": "model_response", "logged_at": "2026-12-30T10:00:06", "decision_round": 2, "content": "王同学数学课，按偏好默认是60分钟、19:00开始。\n可约时段还有，余额480分钟，够约8次。\n但您还没说日期，想约哪一天呢？", "tool_calls": []}
-{"event": "turn_end", "logged_at": "2026-12-30T10:00:06", "rounds": 2, "state_rev": 0}
-{"event": "final_answer", "logged_at": "2026-12-30T10:00:06", "text": "王同学数学课，按偏好默认是60分钟、19:00开始。\n可约时段还有，余额480分钟，够约8次。\n但您还没说日期，想约哪一天呢？", "rounds": 2, "state_rev": 0}
+{"event": "memory_injected", "logged_at": "2026-12-30T10:11:01", "preference_file": "data/runtime/memories/preferences.json", "entries": [{"tag": "student:stu_wang:default_duration", "value": "60"}, {"tag": "student:stu_wang:preferred_start", "value": "19:00"}], "conversation_file": "data/runtime/memories/conversations/e2e_t2.json"}
+{"event": "user_input", "logged_at": "2026-12-30T10:11:01", "text": "帮王同学约课"}
+{"event": "model_response", "logged_at": "2026-12-30T10:11:05", "decision_round": 1, "content": "王同学想约哪一天？请告诉我日期。\n\n按档案偏好，可默认：\n课长 60 分钟，19:00 开始。\n\n如需改动，请直接说明时间和时长。\n确定日期后，我再帮你查可用时段。", "tool_calls": []}
+{"event": "turn_end", "logged_at": "2026-12-30T10:11:05", "rounds": 1, "state_rev": 0}
+{"event": "final_answer", "logged_at": "2026-12-30T10:11:05", "text": "王同学想约哪一天？请告诉我日期。\n\n按档案偏好，可默认：\n课长 60 分钟，19:00 开始。\n\n如需改动，请直接说明时间和时长。\n确定日期后，我再帮你查可用时段。", "rounds": 1, "state_rev": 0}

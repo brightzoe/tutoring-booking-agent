@@ -1,30 +1,22 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：把王同学 2026-12-30 18:00 的课按实际上 50 分钟记录消课
-[决策 1] 调用 find_bookings {"student_id":
-"stu_wang", "date_from": "2026-12-30", "date_to":
-"2026-12-30"}
+[决策 1] 调用 find_bookings {"student_id": "stu_wang"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
 "2026-12-30", "start": "18:00", "end": "19:00",
 "duration_min": 60, "status": "booked", "created_at":
 "2026-12-20T10:00:00", "updated_at":
-"2026-12-20T10:00:00"}], "balance": {"st…
-[决策 2] 调用 complete_lesson {"booking_id": "B001",
-"actual_minutes": 50}
-[工具结果] complete_lesson: code=LESSON_NOT_ENDED
-课程尚未结束，不能完成消课
-助手：无法消课：这节预约还没结束。
-
-查到王同学 2026-12-30 18:00 的预约
-编号 B001，状态 booked，时长 60 分钟
-课程时间 18:00 至 19:00
-当前时间 2026-12-29 14:00，课程还没开始
-系统拒绝了消课请求，未做任何修改
-
-等课程结束后再告诉我，我再帮你按 50 分钟记录消课。
-
+"2026-12-20T10:00:00"}, {"booking_id": "…
+助手：我查到王同学的记录：
+待上预约只有一条 B001，时间是
+2026-12-30 18:00 到 19:00，60 分钟，数学。
+但现在是 2026-12-29 14:00，
+这节课明天才上，尚未结束，
+所以还不能按 50 分钟消课。
+请确认：是否要等这节课结束后
+再按实际上课分钟记录？
+或者您指的是另一条已结束的课？
 教师> 

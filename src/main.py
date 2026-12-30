@@ -101,7 +101,7 @@ def main() -> None:
     print("独立教师约课与课时台账智能体。输入 exit 退出。")
     while True:
         try:
-            user_input = input("\n教师> ").strip()
+            user_input = input("教师> ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break

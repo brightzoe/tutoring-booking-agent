@@ -1,11 +1,9 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：把王同学 2026-12-24 18:00 的课按实际 50 分钟消课
-[决策 1] 调用 find_bookings {"student_id":
-"stu_wang", "date_from": "2026-12-24", "date_to":
-"2026-12-24"}
+[决策 1] 调用 find_bookings {"student_id": "stu_wang",
+"date_from": "2026-12-24", "date_to": "2026-12-24"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
@@ -44,40 +42,27 @@
   "available_after_minutes": 490
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：已按实际 50 分钟完成王同学这节课的消课记录。
-
-预约 B001
-日期 2026-12-24 18:00
-课程 数学，原定 60 分钟
-实际消课 50 分钟
-
-余额更新：
-已用 110 分钟
-冻结 0 分钟
-可用 490 分钟
-
+助手：王同学 2026-12-24 18:00 这节课已消课。
+预约编号：B001（数学，60 分钟）
+实际完成：50 分钟
+已用课时：110 分钟
+冻结课时：0 分钟
+剩余可用：490 分钟
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：再把王同学 2026-12-24 18:00 的 B001 按 50 分钟记录一次
-[决策 1] 调用 find_bookings {"student_id": "stu_wang"}
+[决策 1] 调用 find_bookings {"student_id": "stu_wang",
+"date_from": "2026-12-24", "date_to": "2026-12-24"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
 "2026-12-24", "start": "18:00", "end": "19:00",
-"duration_min": 60, "status": "completed",
-"created_at": "2026-12-20T10:00:00", "updated_at":
+"duration_min": 60, "status": "completed", "created_at":
+"2026-12-20T10:00:00", "updated_at":
 "2026-12-29T14:00:00"}, {"booking_id"…
-助手：这节课已经消课过了，不能重复记录。
-
-B001 在 2026-12-24 18:00
-状态是已完成
-已按 50 分钟消过课
-
-当前余额：
-已用 110 分钟
-冻结 0 分钟
-可用 490 分钟
-
-如果要更正这次消课的分钟数，或另有其他安排，请告诉我。
-
+助手：王同学 2026-12-24 18:00 的 B001
+已消课，不能重复记录。
+该预约状态已是 completed。
+已用课时 110 分钟，剩余可用 490 分钟。
+未发起新的消课，台账未改动。
 教师> 

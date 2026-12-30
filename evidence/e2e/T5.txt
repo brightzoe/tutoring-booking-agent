@@ -1,11 +1,9 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：取消李同学 2026-12-30 19:00 的 B002 预约
 [决策 1] 调用 find_bookings {"student_id": "stu_li",
-"date_from": "2026-12-30", "date_to": "2026-12-30",
-"status": "booked"}
+"date_from": "2026-12-30", "date_to": "2026-12-30"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B002", "student_id": "stu_li",
 "package_id": "P002", "course": "数学", "date":
@@ -48,13 +46,7 @@
   }
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：B002 预约已取消，已释放 60 分钟冻结课时。
-
-预约：李同学，2026-12-30 19:00-20:00，数学
-状态：已取消
-
-李同学当前余额：
-已购 240 分钟，已用 60 分钟
-冻结 60 分钟，可用 120 分钟
-
+助手：李同学的 B002 预约已经取消。
+李同学原定 12-30 19:00 至 20:00 的数学课已取消。
+取消后，冻结分钟已经释放：冻结 60 分钟，可用 120 分钟。
 教师> 

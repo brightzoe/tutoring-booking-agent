@@ -1,10 +1,9 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：把 B001 改到 2026-12-31 20:00
-[决策 1] 调用 find_bookings {"date_from":
-"2026-12-01", "date_to": "2027-02-01"}
+[决策 1] 调用 find_bookings {"date_from": "2026-12-29",
+"date_to": "2027-01-05"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
@@ -13,16 +12,15 @@
 "2026-12-20T10:00:00", "updated_at":
 "2026-12-20T10:00:00"}, {"booking_id": "…
 [决策 2] 调用 find_available_slots {"date_from":
-"2026-12-31", "date_to": "2026-12-31",
-"duration_min": 60, "earliest": "20:00"}
-[工具结果] find_available_slots: {"ok": true,
-"slots": [{"date": "2026-12-31", "start": "20:00",
-"end": "21:00"}]}
-[决策 3] 调用 reschedule_booking {"booking_id":
-"B001", "new_date": "2026-12-31", "new_start":
-"20:00"}
-[待确认 OP001] 将王同学的 B001 从 2026-12-30
-18:00-19:00 改到 2026-12-31 20:00-21:00
+"2026-12-31", "date_to": "2026-12-31", "duration_min":
+60, "earliest": "20:00", "latest": "21:00"}
+[工具结果] find_available_slots: {"ok": true, "slots":
+[{"date": "2026-12-31", "start": "20:00", "end":
+"21:00"}]}
+[决策 3] 调用 reschedule_booking {"booking_id": "B001",
+"new_date": "2026-12-31", "new_start": "20:00"}
+[待确认 OP001] 将王同学的 B001 从 2026-12-30 18:00-19:00
+改到 2026-12-31 20:00-21:00
 
 —— 待确认操作明细 ——
 {
@@ -47,13 +45,8 @@
   "reserved_minutes": 60
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：已改期成功。
-
-B001 王同学，数学课
-原时间：2026-12-30 18:00
-新时间：2026-12-31 20:00
-时长 60 分钟，编号不变。
-
-王同学剩余可用 480 分钟。
-
+助手：已改期成功：B001 改到 2026-12-31 20:00。
+王同学 数学，时长 60 分钟，20:00 到 21:00
+状态：已预约
+王同学可用余额 480 分钟
 教师> 

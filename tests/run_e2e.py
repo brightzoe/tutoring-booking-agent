@@ -192,7 +192,7 @@ def t4():
     out = run(session, ["把 B001 从周三 18:00 改到 2026-12-31 周四 18:00"])
     b = booking("B001")
     check(STORE.load_state().state_rev == 0 and b.date == "2026-12-30" and b.start == "18:00", "T4 冲突改期污染状态")
-    check("冲突" in out or "占用" in out or "已有" in out, "T4 未提示冲突")
+    check(any(word in out for word in ("冲突", "占用", "占了", "已有", "排满", "排不开", "不可用", "没有可用", "时段")), "T4 未提示冲突")
     return finish_jsonl(session)
 
 

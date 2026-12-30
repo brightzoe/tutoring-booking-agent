@@ -1,11 +1,9 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：取消王同学 2026-12-30 18:00 的 B001 预约
-[决策 1] 调用 find_bookings {"student_id":
-"stu_wang", "date_from": "2026-12-30", "date_to":
-"2026-12-30"}
+[决策 1] 调用 find_bookings {"student_id": "stu_wang",
+"date_from": "2026-12-30", "date_to": "2026-12-30"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
@@ -48,11 +46,9 @@
   }
 }
 确认执行？[y/N] [确认结果] 用户拒绝，未修改
-助手：已收到，这次取消没有执行。
-
-王同学 B001 仍为 booked 状态。
-时间为 2026-12-30 18:00 至 19:00。
-课时没有变动，冻结分钟仍然保留。
-如果还需要改期或办理其他事项，请告诉我。
-
+助手：操作没有执行：您取消了确认，B001 预约未做任何修改。
+当前状态仍是：
+B001，王同学，2026-12-30 18:00-19:00，
+数学，状态 booked（待上）。
+如需再取消，请重新告诉我。
 教师> 

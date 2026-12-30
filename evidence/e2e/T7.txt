@@ -1,32 +1,29 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：帮李同学预约 2026-12-31 19:00 的课，90 分钟
 [决策 1] 调用 find_available_slots {"date_from":
-"2026-12-31", "date_to": "2026-12-31",
-"duration_min": 90, "earliest": "19:00"}
+"2026-12-31", "date_to": "2026-12-31", "duration_min":
+90, "earliest": "19:00"}
 [决策 1] 调用 get_student_balance {"student_id":
 "stu_li", "lesson_minutes": 90}
-[工具结果] find_available_slots: {"ok": true,
-"slots": [{"date": "2026-12-31", "start": "19:00",
-"end": "20:30"}]}
+[工具结果] find_available_slots: {"ok": true, "slots":
+[{"date": "2026-12-31", "start": "19:00", "end":
+"20:30"}]}
 [工具结果] get_student_balance: {"ok": true,
-"student_id": "stu_li", "package_id": "P002",
-"course": "数学", "purchased_minutes": 240,
-"used_minutes": 60, "reserved_minutes": 120,
-"available_minutes": 60, "lesson_minutes": 90,
-"bookable_sessions": 0}
-助手：我查了时间和余额，这次预约暂时不能发起：
-
-时间方面，12-31 19:00 到 20:30 有空档。
-
-但李同学的课时余额不够：
-可用分钟数 60 分钟，
-本次需要 90 分钟，
-按 90 分钟算可约 0 次。
-
-所以无法预约。您可以缩短课长、先补充课时，
-或告诉我别的安排，我再帮您查。
-
+"student_id": "stu_li", "package_id": "P002", "course":
+"数学", "purchased_minutes": 240, "used_minutes": 60,
+"reserved_minutes": 120, "available_minutes": 60,
+"lesson_minutes": 90, "bookable_sessions": 0}
+助手：李同学这笔课约不了，原因如下：
+2026-12-31 19:00 到 20:30 这个时段
+教师方面没有冲突，时间可用。
+但李同学课时不够：
+已购 240 分钟，已用 60 分钟
+已冻结 120 分钟，当前可用仅 60 分钟
+按 90 分钟课长算，可约次数为 0。
+所以 90 分钟的预约无法提交。
+您可以考虑把时长改成 60 分钟，
+或者先为李同学补充课时再约。
+您希望我按哪种方式处理？
 教师> 

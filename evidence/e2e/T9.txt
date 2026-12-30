@@ -1,30 +1,20 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：你好
 助手：你好，我是林老师的约课与课时台账助手。
-
-我可以帮你处理王同学、李同学的数学课事务，包括：
-
-- 查预约和课时余额
-- 查可用的上课时段
-- 预约新课程
-- 改期、取消预约
-- 已结束课程按实际分钟消课
-
-请告诉我学生姓名和你想要做的事。
-
+我可以帮你处理这两类事项：
+一是查询王同学、李同学的预约与课时余额；
+二是预约、改期、取消或消课。
+请告诉我学生姓名和你想办理的事情。
 教师> 
 
 
 --- NEXT PROCESS ---
 
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：王同学默认上课时长是多少分钟？
 助手：王同学默认上课时长是 60 分钟。
-
 教师> 

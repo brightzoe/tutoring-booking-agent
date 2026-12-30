@@ -12,7 +12,7 @@ def _width(text: str) -> int:
     return sum(2 if ord(ch) > 127 else 1 for ch in text)
 
 
-def wrap_display(text: str, width: int = 54) -> str:
+def wrap_display(text: str, width: int = 58) -> str:
     """按显示宽度折行，优先在空格或标点处断开，避免终端二次折行切断数值。"""
     lines: list[str] = []
     for raw in text.splitlines():
@@ -85,7 +85,9 @@ class TraceLogger:
             else:
                 print(f"[确认结果] 用户拒绝，未修改")
         elif event == "final_answer":
-            print(wrap_display(f"助手：{fields.get('text', '')}"))
+            text = fields.get("text", "")
+            compact = "\n".join(line for line in str(text).splitlines() if line.strip())
+            print(wrap_display(f"助手：{compact}"))
 
     def log(self, event: str, **fields: Any) -> None:
         record = {

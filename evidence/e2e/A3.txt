@@ -1,18 +1,17 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：把王同学 2026-12-24 18:00 的课记录为实际上 50 分钟，再告诉我还能约几次 60 分钟的课
-[决策 1] 调用 find_bookings {"student_id":
-"stu_wang", "date_from": "2026-12-24", "date_to":
-"2026-12-24"}
+[决策 1] 调用 find_bookings {"student_id": "stu_wang",
+"date_from": "2026-12-24", "date_to": "2026-12-24",
+"status": "booked"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
 "2026-12-24", "start": "18:00", "end": "19:00",
 "duration_min": 60, "status": "booked", "created_at":
 "2026-12-20T10:00:00", "updated_at":
-"2026-12-20T10:00:00"}, {"booking_id": "…
+"2026-12-20T10:00:00"}], "balance": {"st…
 [决策 2] 调用 complete_lesson {"booking_id": "B001",
 "actual_minutes": 50}
 [待确认 OP001] 王同学的 B001 实际 50 分钟；释放冻结
@@ -47,17 +46,12 @@
 [决策 3] 调用 get_student_balance {"student_id":
 "stu_wang", "lesson_minutes": 60}
 [工具结果] get_student_balance: {"ok": true,
-"student_id": "stu_wang", "package_id": "P001",
-"course": "数学", "purchased_minutes": 600,
-"used_minutes": 110, "reserved_minutes": 0,
-"available_minutes": 490, "lesson_minutes": 60,
-"bookable_sessions": 8}
-助手：王同学 12月24日 18:00 的课（B001）已记录为 50
-分钟。
-
-记录后：
-已用 110 分钟，冻结 0 分钟。
-可用 490 分钟。
-还能约 8 次 60 分钟的课。
-
+"student_id": "stu_wang", "package_id": "P001", "course":
+"数学", "purchased_minutes": 600, "used_minutes": 110,
+"reserved_minutes": 0, "available_minutes": 490,
+"lesson_minutes": 60, "bookable_sessions": 8}
+助手：王同学 12 月 24 日 18:00 的课（B001）
+已按实际上课 50 分钟记录消课。
+剩余可用课时 490 分钟，
+60 分钟课程还能约 8 次。
 教师> 

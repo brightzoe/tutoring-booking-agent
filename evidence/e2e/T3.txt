@@ -1,33 +1,27 @@
 独立教师约课与课时台账智能体。输入 exit 退出。
-
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：帮王同学预约 2026-12-30 19:00 的数学课，60 分钟
 [决策 1] 调用 find_available_slots {"date_from":
-"2026-12-30", "date_to": "2026-12-30",
-"duration_min": 60, "earliest": "19:00", "latest":
-"20:00"}
+"2026-12-30", "date_to": "2026-12-30", "duration_min":
+60, "earliest": "19:00", "latest": "20:00"}
 [决策 1] 调用 get_student_balance {"student_id":
 "stu_wang", "lesson_minutes": 60}
 [工具结果] find_available_slots: code=NO_SLOT
 查询范围内没有可用时段
 [工具结果] get_student_balance: {"ok": true,
-"student_id": "stu_wang", "package_id": "P001",
-"course": "数学", "purchased_minutes": 600,
-"used_minutes": 60, "reserved_minutes": 60,
-"available_minutes": 480, "lesson_minutes": 60,
-"bookable_sessions": 8}
+"student_id": "stu_wang", "package_id": "P001", "course":
+"数学", "purchased_minutes": 600, "used_minutes": 60,
+"reserved_minutes": 60, "available_minutes": 480,
+"lesson_minutes": 60, "bookable_sessions": 8}
 [决策 2] 调用 find_available_slots {"date_from":
-"2026-12-30", "date_to": "2026-12-30",
-"duration_min": 60}
-[工具结果] find_available_slots: {"ok": true,
-"slots": [{"date": "2026-12-30", "start": "20:00",
-"end": "21:00"}]}
-助手：王同学 12 月 30 日 19:00
-这个时段已约满，当天只剩一个空档：20:00 到 21:00。
-
-王同学目前可用 480 分钟，按 60 分钟一节能约 8 次。
-
-要不要把课约到 12 月 30 日 20:00？
-
+"2026-12-30", "date_to": "2026-12-30", "duration_min": 60}
+[工具结果] find_available_slots: {"ok": true, "slots":
+[{"date": "2026-12-30", "start": "20:00", "end":
+"21:00"}]}
+助手：王同学 12-30 的 19:00 时段没有空档，当天只剩
+20:00-21:00 可约。
+王同学当前可用课时 480 分钟，可约 8 次 60 分钟课。
+您希望改约 12-30 20:00
+吗？或者换一天也可以，我来查其他日期。
 教师> 
