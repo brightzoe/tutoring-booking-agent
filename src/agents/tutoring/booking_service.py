@@ -72,13 +72,7 @@ class BookingService:
         student_id: str,
         lesson_minutes: int | None = None,
     ) -> dict:
-        packages = [
-            p for p in state.packages
-            if p.student_id == student_id and p.status == "active"
-        ]
-        if not packages:
-            raise LookupError("PACKAGE_NOT_FOUND")
-        package = packages[0]
+        package = self._package(state, student_id)
         reserved = sum(
             b.duration_min for b in state.bookings
             if b.package_id == package.package_id and b.status == "booked"
@@ -101,9 +95,8 @@ class BookingService:
     def _booking_view(self, booking: Booking) -> dict:
         return booking.model_dump()
 
-    def _parse_interval(self, date_text: str, start_text: str, duration_min: int) -> datetime:
-        start = datetime.combine(date.fromisoformat(date_text), hhmm(start_text))
-        return start
+    def _parse_interval(self, date_text: str, start_text: str) -> datetime:
+        return datetime.combine(date.fromisoformat(date_text), hhmm(start_text))
 
     def _check_availability(self, state: BusinessState, start: datetime, end: datetime) -> bool:
         if end.date() != start.date():
@@ -123,7 +116,7 @@ class BookingService:
         duration_min: int,
     ) -> tuple[datetime, datetime] | dict:
         try:
-            start = self._parse_interval(date_text, start_text, 0)
+            start = self._parse_interval(date_text, start_text)
         except ValueError:
             return self._error("INVALID_TIME", "日期或开始时间格式不正确")
         if not isinstance(duration_min, int) or isinstance(duration_min, bool) or duration_min <= 0:
@@ -312,8 +305,20 @@ class BookingService:
             },
         }
 
+    def _find_booking(self, state: BusinessState, booking_id: str) -> Booking:
+        booking = next((b for b in state.bookings if b.booking_id == booking_id), None)
+        if booking is None:
+            raise LookupError("BOOKING_NOT_FOUND")
+        return booking
+
+    def _find_package(self, state: BusinessState, package_id: str) -> Package:
+        package = next((p for p in state.packages if p.package_id == package_id), None)
+        if package is None:
+            raise LookupError("PACKAGE_NOT_FOUND")
+        return package
+
     def _commit_reschedule(self, state: BusinessState, args: dict) -> dict:
-        booking = next(b for b in state.bookings if b.booking_id == args["booking_id"])
+        booking = self._find_booking(state, args["booking_id"])
         end = (
             datetime.combine(date.fromisoformat(args["new_date"]), hhmm(args["new_start"]))
             + timedelta(minutes=booking.duration_min)
@@ -360,7 +365,7 @@ class BookingService:
         }
 
     def _commit_cancel(self, state: BusinessState, args: dict) -> dict:
-        booking = next(b for b in state.bookings if b.booking_id == args["booking_id"])
+        booking = self._find_booking(state, args["booking_id"])
         booking.status = "cancelled"
         booking.updated_at = self.now.isoformat()
         return {
@@ -386,7 +391,7 @@ class BookingService:
         booking_end = datetime.combine(date.fromisoformat(booking.date), hhmm(booking.end))
         if booking_end > self.now:
             return self._error("LESSON_NOT_ENDED", "课程尚未结束，不能完成消课")
-        package = next(p for p in state.packages if p.package_id == booking.package_id)
+        package = self._find_package(state, booking.package_id)
         before = self._balance_for(state, booking.student_id)
         reserved_after = before["reserved_minutes"] - booking.duration_min
         used_after = package.used_minutes + actual
@@ -422,8 +427,8 @@ class BookingService:
         }
 
     def _commit_complete(self, state: BusinessState, args: dict) -> dict:
-        booking = next(b for b in state.bookings if b.booking_id == args["booking_id"])
-        package = next(p for p in state.packages if p.package_id == booking.package_id)
+        booking = self._find_booking(state, args["booking_id"])
+        package = self._find_package(state, booking.package_id)
         ids = [
             int(r.record_id[2:]) for r in state.lesson_records
             if r.record_id.startswith("LR") and r.record_id[2:].isdigit()
@@ -501,7 +506,7 @@ class BookingService:
         max_results: int = 3,
     ) -> dict:
         state = self._state()
-        if not isinstance(duration_min, int) or duration_min <= 0:
+        if not isinstance(duration_min, int) or isinstance(duration_min, bool) or duration_min <= 0:
             return self._error("INVALID_DURATION", "时长必须是正整数分钟")
         try:
             start_date = date.fromisoformat(date_from)
@@ -530,7 +535,9 @@ class BookingService:
                             "start": cursor.strftime("%H:%M"),
                             "end": end.strftime("%H:%M"),
                         })
-                    cursor += timedelta(minutes=30)
+                        cursor = end
+                    else:
+                        cursor += timedelta(minutes=30)
             day += timedelta(days=1)
         if not slots:
             return self._error("NO_SLOT", "查询范围内没有可用时段")

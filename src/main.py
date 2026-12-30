@@ -58,6 +58,14 @@ def confirm_in_terminal(preview: dict) -> bool:
     return answer in {"y", "yes", "是"}
 
 
+def run_turn_or_exit(agent, user_input: str) -> None:
+    try:
+        agent.run_turn(user_input, confirm_fn=confirm_in_terminal)
+    except Exception as exc:
+        print(f"模型调用失败：{type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
@@ -87,7 +95,7 @@ def main() -> None:
     agent = create_agent(config, store, args.session, now, echo=True)
 
     if args.once is not None:
-        reply = agent.run_turn(args.once, confirm_fn=confirm_in_terminal)
+        run_turn_or_exit(agent, args.once)
         return
 
     print("独立教师约课与课时台账智能体。输入 exit 退出。")
@@ -101,7 +109,7 @@ def main() -> None:
             continue
         if user_input.lower() in {"exit", "quit", "退出"}:
             break
-        agent.run_turn(user_input, confirm_fn=confirm_in_terminal)
+        run_turn_or_exit(agent, user_input)
 
 
 if __name__ == "__main__":

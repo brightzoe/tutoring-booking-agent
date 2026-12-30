@@ -99,7 +99,11 @@ class TutorAgent:
         })
 
     def _relative_path(self, path: Path | str) -> str:
-        return os.path.relpath(path, get_prj_root()).replace("\\", "/")
+        try:
+            relative = os.path.relpath(path, get_prj_root())
+        except ValueError:
+            relative = str(path)
+        return relative.replace("\\", "/")
 
     def run_turn(
         self,
@@ -264,7 +268,8 @@ class TutorAgent:
 
         if not completed:
             final_text = "本轮达到最大决策轮数，任务尚未完全结束；未得到最终答复前不会继续写入。"
-        self.memory.record_turn(user_input, final_text)
+        else:
+            self.memory.record_turn(user_input, final_text)
         self.trace.log(
             "final_answer",
             text=final_text,

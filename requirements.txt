@@ -4,3 +4,5 @@ pyyaml>=6.0
 jinja2>=3.1.0
 jsonschema>=4.0.0
 json-repair>=0.0.1
+# 仅 tests/ 绘图与截图脚本使用
+pillow>=10

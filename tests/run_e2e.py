@@ -51,7 +51,7 @@ def chat(session: str, lines: list[str], timeout: int = 180) -> str:
 
 
 def chat_a1(session: str, timeout: int = 180) -> str:
-    """A1 经 CLI 子进程交互：首轮提问、二轮确认候选、终端 y 确认预约。"""
+    """A1 经 CLI 子进程交互：兼容模型直接预演或先询问候选两条路径，终端输入 y 确认。"""
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
@@ -95,12 +95,12 @@ def chat_a1(session: str, timeout: int = 180) -> str:
                 if step == 0:
                     proc.stdin.write("王同学明天晚上再约一次，老时长\n")
                     step = 1
-                elif step == 1 and not confirm_sent:
-                    proc.stdin.write("就按 20:00 帮我预约吧\n")
-                    step = 2
-                else:
+                elif confirm_sent or step == 2:
                     proc.stdin.write("exit\n")
                     step = 3
+                else:
+                    proc.stdin.write("就按 20:00 帮我预约吧\n")
+                    step = 2
                 proc.stdin.flush()
     finally:
         try:
@@ -123,9 +123,6 @@ def trace_rows(session: str) -> list[dict]:
 def begin(case: str, profile: str, session: str) -> None:
     CURRENT.clear()
     CURRENT.update(case=case, profile=profile, session=session, outputs=[])
-    log = STORE.logs_dir / f"{session}.jsonl"
-    if log.exists():
-        log.unlink()
     reset(profile, session)
 
 
@@ -248,9 +245,6 @@ def t9():
     session_a, session_b = "e2e_t9_a", "e2e_t9_b"
     begin("T9", "demo", session_a)
     run(session_a, ["你好"])
-    current_b = STORE.logs_dir / f"{session_b}.jsonl"
-    if current_b.exists():
-        current_b.unlink()
     out = run(session_b, ["王同学默认上课时长是多少分钟？"])
     check("60" in out, "T9 新会话未读到共享偏好")
     return finish_jsonl(session_b)
@@ -321,9 +315,16 @@ def a2():
 
 
 def a3():
-    session = "e2e_a3"
+    import capture_a3
+
+    session = "report_a3"
     begin("A3", "lesson_history", session)
-    run(session, ["把王同学 2026-12-24 18:00 的课记录为实际上 50 分钟，再告诉我还能约几次 60 分钟的课", "y"])
+    prompt = "把王同学 2026-12-24 18:00 的课记录为实际上 50 分钟，再告诉我还能约几次 60 分钟的课"
+    raw_path = E2E_DIR / "A3.raw.txt"
+    out = capture_a3.run_a3(session, prompt, NOW, raw_path, ROOT / "run.png")
+    raw_path.unlink(missing_ok=True)
+    Path(str(raw_path) + ".done").unlink(missing_ok=True)
+    CURRENT["outputs"].append(out)
     bal = balance("stu_wang")
     b = booking("B001")
     check(b.status == "completed" and bal["used"] == 110 and bal["reserved"] == 0 and bal["available"] == 490, f"A3 消课余额错误 {bal}")

@@ -59,6 +59,8 @@ class RuntimeStore:
         self._seed_preferences(seed["preferences"])
         for path in self.conversations_dir.glob("*.json"):
             path.unlink()
+        for path in self.logs_dir.glob("*.jsonl"):
+            path.unlink()
 
     @staticmethod
     def _write_json(path: Path, data: dict) -> None:

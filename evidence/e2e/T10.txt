@@ -3,16 +3,34 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：王同学想预约 2026-12-31 18:30 的课，60 分钟
-[决策 1] 调用 find_available_slots {"date_from": "2026-12-31", "date_to": "2026-12-31", "duration_min": 60, "earliest": "18:30", "latest": "20:00"}
-[决策 1] 调用 get_student_balance {"student_id": "stu_wang", "lesson_minutes": 60}
-[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-31", "start": "19:00", "end": "20:00"}]}
-[工具结果] get_student_balance: {"ok": true, "student_id": "stu_wang", "package_id": "P001", "course": "数学", "purchased_minutes": 600, "used_minutes": 60, "reserved_minutes": 60, "available_minutes": 480, "lesson_minutes": 60, "bookable_sessions": 8}
-助手：我查了一下 2026-12-31（星期四）的情况：
+[决策 1] 调用 find_available_slots {"date_from":
+"2026-12-31", "date_to": "2026-12-31",
+"duration_min": 60, "earliest": "18:30", "latest":
+"19:30"}
+[决策 1] 调用 get_student_balance {"student_id":
+"stu_wang", "lesson_minutes": 60}
+[工具结果] find_available_slots: code=NO_SLOT
+查询范围内没有可用时段
+[工具结果] get_student_balance: {"ok": true,
+"student_id": "stu_wang", "package_id": "P001",
+"course": "数学", "purchased_minutes": 600,
+"used_minutes": 60, "reserved_minutes": 60,
+"available_minutes": 480, "lesson_minutes": 60,
+"bookable_sessions": 8}
+[决策 2] 调用 find_available_slots {"date_from":
+"2026-12-31", "date_to": "2026-12-31",
+"duration_min": 60}
+[工具结果] find_available_slots: {"ok": true,
+"slots": [{"date": "2026-12-31", "start": "19:00",
+"end": "20:00"}, {"date": "2026-12-31", "start":
+"20:00", "end": "21:00"}]}
+助手：王同学 12-31 18:30 的时段已不可用。
 
-- **18:30 这个时间点不可用**，因为教师在该时段已有安排，或该时段不在可约范围内。
-- 当天可约的候选是 **19:00–20:00**，60 分钟；这也符合王同学偏好的开始时间 19:00。
-- 王同学当前余额：可用 480 分钟，按 60 分钟/次算可约 **8 次**，足够。
+当天 60 分钟可选的时段有：
+12-31 19:00-20:00
+12-31 20:00-21:00
 
-要我把这节课约在 **2026-12-31 19:00–20:00（60 分钟）** 吗？你确认后我就发起预约预演。
+要改约其中哪个时段吗？
+也可以换个日期，我再帮你查。
 
 教师> 

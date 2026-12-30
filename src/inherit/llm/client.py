@@ -149,31 +149,3 @@ class LLMClient:
 		return f"{self._model} @ {self._base_url}"
 
 
-if __name__ == "__main__":
-	from openai.types.chat import ChatCompletionUserMessageParam
-
-	from config import Config
-
-	cfg: Config = Config.from_yaml()
-	llm = LLMClient(
-		api_key=cfg.llm.api_key_env,
-		base_url=cfg.llm.base_url,
-		model=cfg.llm.model,
-		temperature=cfg.generation.temperature,
-		top_p=cfg.generation.top_p,
-		max_tokens=cfg.generation.max_tokens,
-	)
-
-	print(f"LLM: {llm.info()}")
-
-	# ── chat ──
-	reply = llm.chat([
-		ChatCompletionUserMessageParam(role="user", content="用一句话介绍你自己。")
-	])
-	print(f"chat 回复：{reply}")
-
-	# ── chat_with_json ──
-	json_reply = llm.chat_with_json([
-		ChatCompletionUserMessageParam(role="user", content='返回 JSON：{"name": "...", "version": "..."} 介绍你自己。')
-	])
-	print(f"chat_with_json 回复：{json_reply}")

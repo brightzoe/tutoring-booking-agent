@@ -7,11 +7,11 @@
 [新对话记录]
 {% endif %}
 {% for turn in old_turns %}
-{{ "用户" if turn.role == "user" else "角色" }}: {{ turn.content }}
+{{ "用户" if turn.role == "user" else "助手" }}: {{ turn.content }}
 {% endfor %}
 
 摘要格式要求：
-- 按对话阶段分段，每段格式：[阶段] 用户问了X，角色回答了Y；关键信息：Z
+- 按对话阶段分段，每段格式：[阶段] 用户问了X，助手回答了Y；关键信息：Z
 - 保留人名、地名、时间、事件、偏好等关键事实
 - 省略寒暄、重复内容和无关细节
 - 总长度控制在 500 字以内

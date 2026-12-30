@@ -196,16 +196,15 @@ class ConversationMemory:
 		3. 将 LLM 返回的摘要存入 self._summary
 		4. 清空旧消息，仅保留窗口内的消息
 		"""
-		if self.turn_count > self._max_turns:
-			max_msgs: int = self._max_turns * 2
-			old_turns: list[ChatCompletionMessageParam] = self._turns[:-max_msgs]
-			self._turns = self._turns[-max_msgs:]
+		max_msgs: int = self._max_turns * 2
+		if len(self._turns) > max_msgs:
+			keep = max_msgs
+		elif len(self._turns) > 2:
+			keep = max(2, max_msgs // 2)
 		else:
-			old_turns: list[ChatCompletionMessageParam] = list(self._turns)
-			self._turns = []
-
-		if not old_turns:
 			return
+		old_turns: list[ChatCompletionMessageParam] = self._turns[:-keep]
+		self._turns = self._turns[-keep:]
 
 		compression_prompt: str = self._pm.render(
 			"memory/conversation/compression.j2",
@@ -298,118 +297,3 @@ class ConversationMemory:
 		]
 		self._summary = data.get("summary")
 
-
-if __name__ == "__main__":
-
-	import tempfile
-
-	from config import Config
-	from inherit.utils.path import get_prj_root
-
-	# ── 1. 初始化 LLM ──
-	cfg: Config = Config.from_yaml()
-	llm: LLMClient = LLMClient(
-		api_key=cfg.llm.api_key_env,
-		base_url=cfg.llm.base_url,
-		model=cfg.llm.model,
-		temperature=cfg.generation.temperature,
-		top_p=cfg.generation.top_p,
-		max_tokens=cfg.generation.max_tokens,
-	)
-	print("=" * 60)
-	print("  ConversationMemory 演示（含持久化）")
-	print("=" * 60)
-	print(f"  LLM: {llm.info()}")
-
-	# ── 2. __init__（带 session_id + storage_dir）──
-	pm: PromptManager = PromptManager(get_prj_root() / "prompts")
-	storage: Path = Path(tempfile.mkdtemp())
-	memory: ConversationMemory = ConversationMemory(
-		storage_dir=storage,
-		session_id="demo-session",
-		llm_client=llm,
-		prompt_manager=pm,
-		max_turns=2,
-		max_tokens=99999,
-	)
-	print(f"\n✅ ConversationMemory 已创建")
-	print(f"   session_id:    {memory.session_id}")
-	print(f"   storage_path:  {memory.storage_path}")
-	print(f"   max_turns:     {memory._max_turns}")
-	print(f"   max_tokens:    {memory._max_tokens}")
-
-	# ── 3. 初始状态 ──
-	print(f"\n📊 初始状态:")
-	print(f"   turn_count:        {memory.turn_count}")
-	print(f"   window_turn_count: {memory.window_turn_count}")
-	print(f"   estimated_tokens:  {memory.estimated_tokens}")
-	print(f"   needs_compression: {memory.needs_compression()}")
-	print(f"   summary:           {memory.summary}")
-
-	# ── 4. record_turn() → 记录对话 + 自动落盘 ──
-	print(f"\n📝 record_turn('我叫张三，来自北京', '你好张三！北京是个好地方。')")
-	memory.record_turn("我叫张三，来自北京", "你好张三！北京是个好地方。")
-
-	print(f"\n📊 第 1 轮后:")
-	print(f"   turn_count:        {memory.turn_count}")
-	print(f"   persistence_file:  {'✅ 存在' if memory.storage_path.exists() else '❌ 不存在'}")
-
-	# ── 5. 再记录一轮 ──
-	print(f"\n📝 record_turn('我喜欢读鲁迅', '鲁迅是伟大的文学家，他的作品值得细读。')")
-	memory.record_turn("我喜欢读鲁迅", "鲁迅是伟大的文学家，他的作品值得细读。")
-
-	print(f"\n📊 第 2 轮后:")
-	print(f"   turn_count:        {memory.turn_count}")
-	print(f"   window_turn_count: {memory.window_turn_count}")
-
-	# ── 6. 第 3 轮 → 触发压缩（超出 max_turns=2）──
-	print(f"\n📝 record_turn('我最近在读《呐喊》', '《呐喊》是鲁迅的经典作品集。') [触发压缩]")
-	memory.record_turn("我最近在读《呐喊》", "《呐喊》是鲁迅的经典作品集。")
-
-	# ── 7. 压缩后状态 ──
-	print(f"\n📊 压缩后:")
-	print(f"   turn_count:        {memory.turn_count}")
-	print(f"   window_turn_count: {memory.window_turn_count}")
-	print(f"   estimated_tokens:  {memory.estimated_tokens}")
-	print(f"   needs_compression: {memory.needs_compression()}")
-	print(f"   summary 存在:      {memory.summary is not None}")
-	if memory.summary:
-		print(f"   summary:           {memory.summary[:120]}...")
-
-	# ── 8. 验证持久化文件内容 ──
-	print(f"\n💾 持久化文件内容:")
-	if memory.storage_path.exists():
-		saved: dict[str, Any] = json.loads(memory.storage_path.read_text(encoding="utf-8"))
-		print(f"   session_id:  {saved.get('session_id')}")
-		print(f"   turns 数量:  {len(saved.get('turns', []))}")
-		print(f"   has_summary: {saved.get('summary') is not None}")
-
-	# ── 9. 模拟重启：新建 ConversationMemory 自动加载 ──
-	print(f"\n🔄 模拟重启（新建 ConversationMemory 自动加载持久化文件）...")
-	memory2: ConversationMemory = ConversationMemory(
-		storage_dir=storage,
-		session_id="demo-session",
-		llm_client=llm,
-		prompt_manager=pm,
-		max_turns=2,
-		max_tokens=99999,
-	)
-	print(f"   memory2.turn_count:  {memory2.turn_count}")
-	print(f"   memory2.summary:     {'存在' if memory2.summary else 'None'}")
-
-	# ── 10. get_messages() ──
-	msgs: list[ChatCompletionMessageParam] = memory.get_messages()
-	print(f"\n📋 get_messages() 返回 {len(msgs)} 条消息:")
-	for i, msg in enumerate(msgs):
-		role: str = str(msg["role"])
-		content_preview: str = str(msg["content"])[:60]
-		print(f"   [{i}] {role}: {content_preview}...")
-
-	# ── 11. visualize() ──
-	print(f"\n{memory.visualize()}")
-
-	# ── 12. reset() ──
-	memory.reset()
-	print(f"\n🔄 reset() 后:")
-	print(f"   turn_count:       {memory.turn_count}")
-	print(f"   persistence_file: {'❌ 已删除' if not memory.storage_path.exists() else '⚠️ 仍存在'}")

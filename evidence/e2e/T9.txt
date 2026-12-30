@@ -3,14 +3,11 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：你好
-助手：你好！我是林老师的约课与课时台账助手，可以帮你处理王同学、李同学的一对一数学课事务，比如：
+助手：你好，我是林老师的约课与课时台账助手。
 
-- 查询预约和课时余额
-- 查看可约时段
-- 预约新课、改期、取消预约
-- 课程结束后按实际时长消课
+可以帮你处理一对一数学课的预约、改期、取消和消课。
 
-请问今天需要我做什么？
+请问你是王同学还是李同学，今天想办什么事？
 
 教师> 
 
@@ -22,8 +19,6 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：王同学默认上课时长是多少分钟？
-助手：王同学（stu_wang）的默认上课时长是 **60 分钟**。
-
-需要我帮他查一下当前的课时余额或预约情况吗？
+助手：王同学默认上课时长是 60 分钟。
 
 教师> 

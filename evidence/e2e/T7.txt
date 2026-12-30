@@ -3,25 +3,28 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：帮李同学预约 2026-12-31 19:00 的课，90 分钟
-[决策 1] 调用 get_student_balance {"student_id": "stu_li", "lesson_minutes": 90}
-[决策 1] 调用 find_available_slots {"date_from": "2026-12-31", "date_to": "2026-12-31", "duration_min": 90, "earliest": "19:00"}
-[工具结果] get_student_balance: {"ok": true, "student_id": "stu_li", "package_id": "P002", "course": "数学", "purchased_minutes": 240, "used_minutes": 60, "reserved_minutes": 120, "available_minutes": 60, "lesson_minutes": 90, "bookable_sessions": 0}
-[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-31", "start": "19:00", "end": "20:30"}, {"date": "2026-12-31", "start": "19:30", "end": "21:00"}]}
-助手：我查询了一下，先说明情况：
+[决策 1] 调用 find_available_slots {"date_from":
+"2026-12-31", "date_to": "2026-12-31",
+"duration_min": 90, "earliest": "19:00", "latest":
+"20:30"}
+[决策 1] 调用 get_student_balance {"student_id":
+"stu_li", "lesson_minutes": 90}
+[工具结果] find_available_slots: {"ok": true,
+"slots": [{"date": "2026-12-31", "start": "19:00",
+"end": "20:30"}]}
+[工具结果] get_student_balance: {"ok": true,
+"student_id": "stu_li", "package_id": "P002",
+"course": "数学", "purchased_minutes": 240,
+"used_minutes": 60, "reserved_minutes": 120,
+"available_minutes": 60, "lesson_minutes": 90,
+"bookable_sessions": 0}
+助手：我查了一下，暂时没法按 90 分钟预约，情况如下：
 
-**时段可用**：2026-12-31 19:00–20:30 教师没有冲突，可以安排 90 分钟。
+- 2026-12-31 19:00-20:30 这个时段是空的
+- 李同学的可用余额只有 60 分钟
+- 按 90 分钟算，可约次数为 0
 
-**但课时余额不足**：
-- 李同学（stu_li）课时包 P002：已购 240 分钟，已用 60 分钟，已冻结（待上预约占用）120 分钟
-- **当前可用仅 60 分钟**，按 90 分钟课长计算可约次数为 **0**
-
-因此这条 90 分钟的预约暂时无法提交。
-
-可选做法：
-1. 改为 **60 分钟**（12-31 19:00–20:00，可用余额刚好够），需要你确认后我再发起预约；
-2. 或先处理现有冻结的两条预约（如改期/取消）后再看余额；
-3. 或等充值后再约 90 分钟。
-
-请问要按哪种方式处理？
+要改成 60 分钟的课吗？可以约 2026-12-31 19:00-20:00。
+或者您也可以先安排续费，之后再约 90 分钟。
 
 教师> 

@@ -9,7 +9,7 @@
 - ReAct：模型根据工具结果决定下一步；A3 在消课确认提交后继续调用余额工具。
 - 记忆：会话窗口按 `session_id` 保存；学生偏好保存到共享 `preferences.json`，新会话可读。
 - 证据：每次运行的终端输出与 JSONL 工具轨迹保存在 `evidence/`。
-- 配图：`run.png`（A3 真实终端窗口截图）、`evidence/figures/architecture.png`（系统总体架构示意图，由 `tests/render_architecture.py` 生成）、`evidence/figures/a3_trace.png`（A3 工具轨迹示意图，非终端截图，由 `tests/render_evidence.py` 从 `evidence/e2e/A3.jsonl` 生成）。
+- 配图：`run.png`（A3 真实终端窗口截图，由 `tests/capture_a3.py` 在同一次运行中生成并与 `evidence/e2e/A3.txt`、`A3.jsonl` 对应）、`evidence/figures/architecture.png`（系统总体架构示意图，由 `tests/render_architecture.py` 生成）、`evidence/figures/a3_trace.png`（A3 工具轨迹示意图，非终端截图，由 `tests/render_evidence.py` 从 `evidence/e2e/A3.jsonl` 生成）。
 
 ```text
 tutoring-booking-agent/
@@ -33,6 +33,7 @@ tutoring-booking-agent/
 │   ├── test_core.py
 │   ├── test_control.py
 │   ├── run_e2e.py
+│   ├── capture_a3.py / console_tee.py
 │   ├── _make_seeds.py
 │   └── render_architecture.py / render_evidence.py
 └── src/
@@ -70,7 +71,7 @@ python src/main.py --reset-demo --profile lesson_history --session demo --now 20
 python src/main.py --reset-demo --profile demo --now 2026-12-29T14:00:00 --status
 ```
 
-正常启动只在 `data/runtime/state.json` 或共享偏好不存在时从种子初始化；已有状态与偏好不覆盖。`--reset-demo` 才重置业务状态、会话与偏好，不删除 `evidence/` 日志。
+正常启动只在 `data/runtime/state.json` 或共享偏好不存在时从种子初始化；已有状态与偏好不覆盖。`--reset-demo` 才重置业务状态、会话与偏好，并清空 `data/runtime/logs/` 下的运行日志，不影响种子文件和 `evidence/`。
 
 ## 示例输入与预期输出
 
@@ -84,10 +85,11 @@ python src/main.py --reset-demo --profile demo --now 2026-12-29T14:00:00 --statu
 
 ```bash
 python tests/test_core.py       # T1–T12，无 LLM
-python tests/test_control.py    # R1a、待办生命周期，无 LLM
-python tests/run_e2e.py          # 真实 LLM，经 CLI 子进程执行必需用例
-python tests/run_e2e.py T11 T12  # 可选端到端
+python tests/test_control.py    # R1a、待办生命周期与错误分支，无 LLM，共 12 项
+python tests/run_e2e.py          # 真实 LLM，经 CLI 子进程执行 14 项必需用例
+python tests/run_e2e.py T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 R1b A1 A2 A3  # 16 项全量
 ```
+A3 由 `tests/capture_a3.py` 在独立控制台窗口运行 `src/main.py`，同一进程的完整输出写入 `evidence/e2e/A3.txt` 与 `A3.jsonl`，窗口截图保存为项目根目录 `run.png`；截图依赖 Pillow（见 `requirements.txt`）。
 
 `run_e2e.py` 的 16 个场景全部经 `src/main.py` 子进程运行；A1 由测试脚本按终端提示逐行输入并在 `确认执行？[y/N]` 处发送 `y`，其余写操作场景同样通过标准输入确认。每个场景运行前调用 `--reset-demo` 重置 `data/runtime/` 下的业务状态、会话、偏好与日志，不影响种子文件和 `evidence/`。
 

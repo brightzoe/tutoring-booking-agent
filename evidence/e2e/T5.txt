@@ -3,10 +3,18 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：取消李同学 2026-12-30 19:00 的 B002 预约
-[决策 1] 调用 find_bookings {"student_id": "stu_li", "date_from": "2026-12-30", "date_to": "2026-12-30"}
-[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B002", "student_id": "stu_li", "package_id": "P002", "course": "数学", "date": "2026-12-30", "start": "19:00", "end": "20:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:05:00", "updated_at": "2026-12-20T10:05:00"}], "balance": {"stud…
+[决策 1] 调用 find_bookings {"student_id": "stu_li",
+"date_from": "2026-12-30", "date_to": "2026-12-30"}
+[工具结果] find_bookings: {"ok": true, "bookings":
+[{"booking_id": "B002", "student_id": "stu_li",
+"package_id": "P002", "course": "数学", "date":
+"2026-12-30", "start": "19:00", "end": "20:00",
+"duration_min": 60, "status": "booked", "created_at":
+"2026-12-20T10:05:00", "updated_at":
+"2026-12-20T10:05:00"}], "balance": {"stud…
 [决策 2] 调用 cancel_booking {"booking_id": "B002"}
-[待确认 OP001] 取消李同学的 B002 2026-12-30 19:00-20:00；释放冻结 60 分钟，可用 60→120 分钟
+[待确认 OP001] 取消李同学的 B002 2026-12-30
+19:00-20:00；释放冻结 60 分钟，可用 60→120 分钟
 
 —— 待确认操作明细 ——
 {
@@ -39,12 +47,14 @@
   }
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：已取消李同学 2026-12-30 19:00 的 B002 预约，该预约已取消，并释放了冻结的 60 分钟。
+助手：已取消李同学 12月30日 19:00 的 B002 预约。
 
-- 预约编号：B002（数学，2026-12-30 19:00–20:00，60 分钟）
-- 状态：已取消
-- 李同学当前余额：已购 240 分钟，已用 60 分钟，冻结 60 分钟，可用 120 分钟（可约 2 次 60 分钟课程）
+该预约已取消，冻结的 60 分钟已释放。
 
-需要我再帮你安排其他时间吗？
+李同学当前余额：
+已购 240 分钟
+已用 60 分钟
+冻结 60 分钟
+可用 120 分钟
 
 教师> 

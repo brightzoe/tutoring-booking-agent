@@ -8,6 +8,45 @@ from pathlib import Path
 from typing import Any
 
 
+def _width(text: str) -> int:
+    return sum(2 if ord(ch) > 127 else 1 for ch in text)
+
+
+def wrap_display(text: str, width: int = 54) -> str:
+    """按显示宽度折行，优先在空格或标点处断开，避免终端二次折行切断数值。"""
+    lines: list[str] = []
+    for raw in text.splitlines():
+        line = raw
+        if not line:
+            lines.append("")
+            continue
+        while _width(line) > width:
+            used = 0
+            cut = 0
+            last_space = 0
+            last_punct = 0
+            for index, ch in enumerate(line):
+                step = 2 if ord(ch) > 127 else 1
+                if used + step > width:
+                    break
+                used += step
+                cut = index + 1
+                if ch == " ":
+                    last_space = index
+                elif ch in "，。；：、）":
+                    last_punct = index + 1
+            if last_space > 0:
+                split_at = last_space
+            elif last_punct > width // 2:
+                split_at = last_punct
+            else:
+                split_at = cut or 1
+            lines.append(line[:split_at].rstrip())
+            line = line[split_at:].lstrip()
+        lines.append(line)
+    return "\n".join(lines)
+
+
 class TraceLogger:
     def __init__(self, path: Path, echo: bool = False) -> None:
         self.path = Path(path)
@@ -23,7 +62,7 @@ class TraceLogger:
             print(f"[记忆注入] {text}（{fields.get('preference_file', '')}）")
         elif event == "model_response":
             for call in fields.get("tool_calls") or []:
-                print(f"[决策 {fields.get('decision_round')}] 调用 {call['name']} {call['arguments']}")
+                print(wrap_display(f"[决策 {fields.get('decision_round')}] 调用 {call['name']} {call['arguments']}"))
         elif event == "tool_result":
             result = fields.get("result", {})
             code = result.get("code") if isinstance(result, dict) else None
@@ -36,9 +75,9 @@ class TraceLogger:
             else:
                 brief = json.dumps(result, ensure_ascii=False)
                 text = brief if len(brief) <= 300 else brief[:300] + "…"
-            print(f"[工具结果] {fields.get('tool')}: {text}")
+            print(wrap_display(f"[工具结果] {fields.get('tool')}: {text}"))
         elif event == "confirmation_request":
-            print(f"[待确认 {fields.get('operation_id')}] {fields.get('summary')}")
+            print(wrap_display(f"[待确认 {fields.get('operation_id')}] {fields.get('summary')}"))
         elif event == "confirmation_result":
             result = fields.get("result", {})
             if fields.get("approved"):
@@ -46,7 +85,7 @@ class TraceLogger:
             else:
                 print(f"[确认结果] 用户拒绝，未修改")
         elif event == "final_answer":
-            print(f"助手：{fields.get('text', '')}")
+            print(wrap_display(f"助手：{fields.get('text', '')}"))
 
     def log(self, event: str, **fields: Any) -> None:
         record = {

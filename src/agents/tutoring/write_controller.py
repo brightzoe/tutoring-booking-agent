@@ -83,9 +83,13 @@ class WriteController:
         }, operation
 
     def confirm(self, operation_id: str, approved: bool) -> dict:
+        operation = self.pending
+        if operation is None:
+            if operation_id in self._consumed:
+                return {"ok": False, "code": "OPERATION_CONSUMED", "message": "待确认操作已消费，不能重复提交"}
+            return {"ok": False, "code": "NO_PENDING_OPERATION", "message": "没有待确认操作"}
         if not approved:
-            if self.pending is not None:
-                self.pending = None
+            self.pending = None
             self.write_locked = True
             return {
                 "ok": False,
@@ -93,11 +97,6 @@ class WriteController:
                 "code": "USER_CANCELLED",
                 "message": "用户拒绝执行，未修改任何数据；本轮不能再次提交写操作",
             }
-        operation = self.pending
-        if operation is None:
-            if operation_id in self._consumed:
-                return {"ok": False, "code": "OPERATION_CONSUMED", "message": "待确认操作已消费，不能重复提交"}
-            return {"ok": False, "code": "NO_PENDING_OPERATION", "message": "没有待确认操作"}
         if operation.operation_id != operation_id:
             self.pending = None
             return {"ok": False, "code": "OPERATION_MISMATCH", "message": "确认编号与待办不匹配"}

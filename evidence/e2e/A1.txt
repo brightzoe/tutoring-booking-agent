@@ -3,12 +3,34 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：王同学明天晚上再约一次，老时长
-[决策 1] 调用 find_bookings {"student_id": "stu_wang"}
-[决策 1] 调用 find_available_slots {"date_from": "2026-12-30", "date_to": "2026-12-30", "duration_min": 60}
-[工具结果] find_bookings: {"ok": true, "bookings": [{"booking_id": "B001", "student_id": "stu_wang", "package_id": "P001", "course": "数学", "date": "2026-12-30", "start": "18:00", "end": "19:00", "duration_min": 60, "status": "booked", "created_at": "2026-12-20T10:00:00", "updated_at": "2026-12-20T10:00:00"}, {"booking_id": "…
-[工具结果] find_available_slots: {"ok": true, "slots": [{"date": "2026-12-30", "start": "20:00", "end": "21:00"}]}
-[决策 2] 调用 create_booking {"student_id": "stu_wang", "date": "2026-12-30", "start": "20:00", "duration_min": 60}
-[待确认 OP001] 为王同学预约 2026-12-30 20:00-21:00，60 分钟；冻结 60 分钟，可用 480→420 分钟
+[决策 1] 调用 find_available_slots {"date_from":
+"2026-12-30", "date_to": "2026-12-30",
+"duration_min": 60, "earliest": "18:00", "latest":
+"22:00"}
+[决策 1] 调用 get_student_balance {"student_id":
+"stu_wang", "lesson_minutes": 60}
+[工具结果] find_available_slots: {"ok": true,
+"slots": [{"date": "2026-12-30", "start": "20:00",
+"end": "21:00"}]}
+[工具结果] get_student_balance: {"ok": true,
+"student_id": "stu_wang", "package_id": "P001",
+"course": "数学", "purchased_minutes": 600,
+"used_minutes": 60, "reserved_minutes": 60,
+"available_minutes": 480, "lesson_minutes": 60,
+"bookable_sessions": 8}
+助手：王同学明天（12-30）晚上 19:00 已约满，
+目前只有 20:00 到 21:00 可约。
+课时余额够用，还能约 8 次。
+要不要按 20:00 到 21:00 约？
+
+教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
+
+教师：就按 20:00 帮我预约吧
+[决策 1] 调用 create_booking {"student_id":
+"stu_wang", "date": "2026-12-30", "start": "20:00",
+"duration_min": 60}
+[待确认 OP001] 为王同学预约 2026-12-30
+20:00-21:00，60 分钟；冻结 60 分钟，可用 480→420 分钟
 
 —— 待确认操作明细 ——
 {
@@ -37,15 +59,10 @@
   }
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：王同学明天（2026-12-30）的课已经约好了：
-
-- **预约编号**：B005
-- **日期时间**：2026-12-30 20:00–21:00（60 分钟，与之前的时长相同）
-- **课程**：数学
-- **状态**：已预约，冻结 60 分钟
-
-说明：明天 18:00–19:00 已有一条预约（B001），教师当天剩下的可用时段只有 20:00–21:00，所以这次按这个时段排了。如果你希望调到别的时间或日期，可以再告诉我，我帮你改期。
-
-王同学当前余额：购买 600 分钟，已用 60，冻结 120（含新约的这节），**可用 420 分钟**（还可约 7 节 60 分钟的课）。
+助手：预约已确认：编号 B005。
+12-30 星期三 20:00 到 21:00
+王同学 数学，60 分钟。
+课时余额：剩余可用 420 分钟，
+可约 7 次。
 
 教师> 

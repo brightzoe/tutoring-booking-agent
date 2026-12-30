@@ -1,5 +1,5 @@
-{"event": "memory_injected", "logged_at": "2026-12-29T17:14:49", "preference_file": "data/runtime/memories/preferences.json", "entries": [{"tag": "student:stu_wang:default_duration", "value": "60"}, {"tag": "student:stu_wang:preferred_start", "value": "19:00"}], "conversation_file": "data/runtime/memories/conversations/e2e_t9_b.json"}
-{"event": "user_input", "logged_at": "2026-12-29T17:14:49", "text": "王同学默认上课时长是多少分钟？"}
-{"event": "model_response", "logged_at": "2026-12-29T17:14:50", "decision_round": 1, "content": "王同学（stu_wang）的默认上课时长是 **60 分钟**。\n\n需要我帮他查一下当前的课时余额或预约情况吗？", "tool_calls": []}
-{"event": "turn_end", "logged_at": "2026-12-29T17:14:50", "rounds": 1, "state_rev": 0}
-{"event": "final_answer", "logged_at": "2026-12-29T17:14:50", "text": "王同学（stu_wang）的默认上课时长是 **60 分钟**。\n\n需要我帮他查一下当前的课时余额或预约情况吗？", "rounds": 1, "state_rev": 0}
+{"event": "memory_injected", "logged_at": "2026-12-30T09:51:44", "preference_file": "data/runtime/memories/preferences.json", "entries": [{"tag": "student:stu_wang:default_duration", "value": "60"}, {"tag": "student:stu_wang:preferred_start", "value": "19:00"}], "conversation_file": "data/runtime/memories/conversations/e2e_t9_b.json"}
+{"event": "user_input", "logged_at": "2026-12-30T09:51:44", "text": "王同学默认上课时长是多少分钟？"}
+{"event": "model_response", "logged_at": "2026-12-30T09:51:45", "decision_round": 1, "content": "王同学默认上课时长是 60 分钟。", "tool_calls": []}
+{"event": "turn_end", "logged_at": "2026-12-30T09:51:45", "rounds": 1, "state_rev": 0}
+{"event": "final_answer", "logged_at": "2026-12-30T09:51:45", "text": "王同学默认上课时长是 60 分钟。", "rounds": 1, "state_rev": 0}
