@@ -6,7 +6,7 @@
 [决策 1] 调用 find_available_slots {"date_from":
 "2026-12-30", "date_to": "2026-12-30",
 "duration_min": 60, "earliest": "18:00", "latest":
-"22:00"}
+"21:00"}
 [决策 1] 调用 get_student_balance {"student_id":
 "stu_wang", "lesson_minutes": 60}
 [工具结果] find_available_slots: {"ok": true,
@@ -18,10 +18,11 @@
 "used_minutes": 60, "reserved_minutes": 60,
 "available_minutes": 480, "lesson_minutes": 60,
 "bookable_sessions": 8}
-助手：王同学明天（12-30）晚上 19:00 已约满，
-目前只有 20:00 到 21:00 可约。
-课时余额够用，还能约 8 次。
-要不要按 20:00 到 21:00 约？
+助手：王同学明天（12-30）晚上 19:00 没有空闲时段。
+教师目前只剩 20:00 到 21:00 可用。
+时长仍按 60 分钟。
+余额可用 480 分钟，约这次够用。
+要不要约 20:00 到 21:00 这一节？
 
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
@@ -59,10 +60,10 @@
   }
 }
 确认执行？[y/N] [确认结果] 提交成功
-助手：预约已确认：编号 B005。
-12-30 星期三 20:00 到 21:00
-王同学 数学，60 分钟。
-课时余额：剩余可用 420 分钟，
-可约 7 次。
+助手：预约已成功创建。
+预约编号是 B005。
+时间是 12-30 周三 20:00 到 21:00。
+时长 60 分钟，课程是数学。
+预约后，王同学还剩 420 分钟可用。
 
 教师> 

@@ -3,9 +3,16 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：帮王同学约课
-助手：王同学的课需要先确认日期。请告诉我上课日期。
-
-另外，根据偏好，王同学的课默认是60分钟，19:00开始。
-如果这次要调整，请一并说明。
+[决策 1] 调用 get_student_balance {"student_id":
+"stu_wang", "lesson_minutes": 60}
+[工具结果] get_student_balance: {"ok": true,
+"student_id": "stu_wang", "package_id": "P001",
+"course": "数学", "purchased_minutes": 600,
+"used_minutes": 60, "reserved_minutes": 60,
+"available_minutes": 480, "lesson_minutes": 60,
+"bookable_sessions": 8}
+助手：王同学数学课，按偏好默认是60分钟、19:00开始。
+可约时段还有，余额480分钟，够约8次。
+但您还没说日期，想约哪一天呢？
 
 教师> 

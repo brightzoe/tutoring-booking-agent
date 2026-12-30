@@ -3,19 +3,28 @@
 教师> [记忆注入] student:stu_wang:default_duration=60，student:stu_wang:preferred_start=19:00（data/runtime/memories/preferences.json）
 
 教师：把王同学 2026-12-30 18:00 的课按实际上 50 分钟记录消课
-[决策 1] 调用 find_bookings {"student_id": "stu_wang"}
+[决策 1] 调用 find_bookings {"student_id":
+"stu_wang", "date_from": "2026-12-30", "date_to":
+"2026-12-30"}
 [工具结果] find_bookings: {"ok": true, "bookings":
 [{"booking_id": "B001", "student_id": "stu_wang",
 "package_id": "P001", "course": "数学", "date":
 "2026-12-30", "start": "18:00", "end": "19:00",
 "duration_min": 60, "status": "booked", "created_at":
 "2026-12-20T10:00:00", "updated_at":
-"2026-12-20T10:00:00"}, {"booking_id": "…
-助手：王同学 2026-12-30 18:00 的课对应预约
-B001，状态为待上，时长 60 分钟。
-该课要到明天 19:00 才结束，现在还没结束。
-因此不能按已上完课记录消课，我这边还没有发起任何消课操
-作。
-如果你要记录的是其他已经上完的课，请告诉我是哪一节。
+"2026-12-20T10:00:00"}], "balance": {"st…
+[决策 2] 调用 complete_lesson {"booking_id": "B001",
+"actual_minutes": 50}
+[工具结果] complete_lesson: code=LESSON_NOT_ENDED
+课程尚未结束，不能完成消课
+助手：无法消课：这节预约还没结束。
+
+查到王同学 2026-12-30 18:00 的预约
+编号 B001，状态 booked，时长 60 分钟
+课程时间 18:00 至 19:00
+当前时间 2026-12-29 14:00，课程还没开始
+系统拒绝了消课请求，未做任何修改
+
+等课程结束后再告诉我，我再帮你按 50 分钟记录消课。
 
 教师> 
